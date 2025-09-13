@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submission Successful - CivicTrack</title>
+  <!-- Firebase CDN -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 500px;
+      margin-top: 60px;
+    }
+    .icon {
+      font-size: 4rem;
+      color: #4caf50;
+      margin-bottom: 15px;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+    p {
+      color: #555;
+      margin-bottom: 25px;
+    }
+    a {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #667eea;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 25px;
+      transition: background 0.3s;
+    }
+    a:hover {
+      background: #5563d6;
+    }
+    .problem-preview {
+      margin: 40px 0;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 700px;
+    }
+    .problem-preview h2 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .problem-preview img {
+      max-width: 180px;
+      border-radius: 8px;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" style="
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 15px 30px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+">
+  <!-- Left side - Brand and main navigation -->
+  <div class="nav-left" style="display: flex; align-items: center; gap: 30px;">
+    <div class="brand-text" style="
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    ">
+      🏛️ CivicTrack
+    </div>
+    
+    <!-- Main Navigation Links -->
+    <div class="nav-links" style="display: flex; gap: 25px; align-items: center;">
+      <a href="index.html" style="
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      " onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.color='white';" 
+         onmouseout="this.style.background='transparent'; this.style.color='rgba(255,255,255,0.9)';">
+        🏠 Home
+      </a>
+      
+      <a href="issue.html" style="
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      " onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.color='white';" 
+         onmouseout="this.style.background='transparent'; this.style.color='rgba(255,255,255,0.9)';">
+        📝 Report Issue
+      </a>
+      
+      <a href="index.html#view-issues" style="
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      " onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.color='white';" 
+         onmouseout="this.style.background='transparent'; this.style.color='rgba(255,255,255,0.9)';">
+        👁️ View Issues
+      </a>
+      
+      <a href="index.html#FAQ" style="
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      " onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.color='white';" 
+         onmouseout="this.style.background='transparent'; this.style.color='rgba(255,255,255,0.9)';">
+        ❓ FAQ
+      </a>
+    </div>
+  </div>
+
+  <!-- Right side - Theme toggle and user authentication -->
+  <div class="nav-right" style="display: flex; align-items: center; gap: 15px;">
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" style="
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    " onmouseover="this.style.background='rgba(255,255,255,0.3)'; this.style.transform='scale(1.1)';" 
+       onmouseout="this.style.background='rgba(255,255,255,0.2)'; this.style.transform='scale(1)';">
+      🌙
+    </button>
+
+    <!-- User Authentication Section -->
+    <!-- Login Button (shown when not logged in) -->
+    <a href="login.html" class="nav-login-btn" style="
+      background: rgba(255,255,255,0.2);
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    " onmouseover="this.style.background='rgba(255,255,255,0.3)'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.2)';" 
+       onmouseout="this.style.background='rgba(255,255,255,0.2)'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+      👤 Login
+    </a>
+
+    <!-- User Info (shown when logged in) -->
+    <div class="nav-user-info" style="
+      display: none;
+      align-items: center;
+      gap: 15px;
+      background: rgba(255,255,255,0.1);
+      padding: 8px 15px;
+      border-radius: 25px;
+      border: 2px solid rgba(255,255,255,0.2);
+    ">
+      <div class="user-avatar" style="
+        width: 32px;
+        height: 32px;
+        background: rgba(255,255,255,0.3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+      ">
+        👤
+      </div>
+      
+      <span class="username" style="
+        color: white;
+        font-weight: 500;
+        font-size: 0.9rem;
+      ">
+        User
+      </span>
+      
+      <!-- User Dropdown Menu -->
+      <div class="user-menu" style="position: relative;">
+        <button onclick="toggleUserMenu()" style="
+          background: none;
+          border: none;
+          color: white;
+          cursor: pointer;
+          padding: 5px;
+          border-radius: 50%;
+          transition: all 0.3s ease;
+        " onmouseover="this.style.background='rgba(255,255,255,0.2)';" 
+           onmouseout="this.style.background='none';">
+          ⚙️
+        </button>
+        
+        <div class="dropdown-menu" id="userDropdown" style="
+          position: absolute;
+          top: 100%;
+          right: 0;
+          background: white;
+          border-radius: 10px;
+          box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+          padding: 10px 0;
+          min-width: 150px;
+          display: none;
+          z-index: 1001;
+          margin-top: 5px;
+        ">
+          <a href="user.html" style="
+            display: block;
+            padding: 10px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: background 0.3s ease;
+          " onmouseover="this.style.background='#f5f5f5';" 
+             onmouseout="this.style.background='transparent';">
+            📊 Dashboard
+          </a>
+          
+          <a href="issue.html" style="
+            display: block;
+            padding: 10px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: background 0.3s ease;
+          " onmouseover="this.style.background='#f5f5f5';" 
+             onmouseout="this.style.background='transparent';">
+            ➕ New Issue
+          </a>
+          
+          <hr style="margin: 5px 0; border: none; border-top: 1px solid #eee;">
+          
+          <button onclick="civicTrack.handleLogout()" style="
+            width: 100%;
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-align: left;
+          " onmouseover="this.style.background='#f5f5f5';" 
+             onmouseout="this.style.background='transparent';">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+
+
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay" style="
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+" onclick="toggleMobileMenu()"></div>
+
+<!-- Mobile Navigation Menu -->
+<div class="mobile-nav" id="mobileNav" style="
+  position: fixed;
+  top: 0;
+  right: -300px;
+  width: 280px;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+  transition: right 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto;
+">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h3 style="color: white; margin: 0;">Menu</h3>
+    <button onclick="toggleMobileMenu()" style="
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+    ">✕</button>
+  </div>
+  
+  <div class="mobile-nav-links" style="display: flex; flex-direction: column; gap: 15px;">
+    <a href="index.html" style="
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    " onmouseover="this.style.background='rgba(255,255,255,0.2)';" 
+       onmouseout="this.style.background='transparent';" onclick="toggleMobileMenu()">
+      🏠 Home
+    </a>
+    
+    <a href="issue.html" style="
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    " onmouseover="this.style.background='rgba(255,255,255,0.2)';" 
+       onmouseout="this.style.background='transparent';" onclick="toggleMobileMenu()">
+      📝 Report Issue
+    </a>
+    
+    <a href="index.html#view-issues" style="
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    " onmouseover="this.style.background='rgba(255,255,255,0.2)';" 
+       onmouseout="this.style.background='transparent';" onclick="toggleMobileMenu()">
+      👁️ View Issues
+    </a>
+    
+    <a href="index.html#FAQ" style="
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    " onmouseover="this.style.background='rgba(255,255,255,0.2)';" 
+       onmouseout="this.style.background='transparent';" onclick="toggleMobileMenu()">
+      ❓ FAQ
+    </a>
+    
+    <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.3); margin: 15px 0;">
+    
+    <a href="user.html" style="
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    " onmouseover="this.style.background='rgba(255,255,255,0.2)';" 
+       onmouseout="this.style.background='transparent';" onclick="toggleMobileMenu()">
+      📊 Dashboard
+    </a>
+    
+    <a href="login.html" class="mobile-login-btn" style="
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+      border: 2px solid rgba(255,255,255,0.3);
+      text-align: center;
+      margin-top: 10px;
+    " onmouseover="this.style.background='rgba(255,255,255,0.2)';" 
+       onmouseout="this.style.background='transparent';" onclick="toggleMobileMenu()">
+      👤 Login
+    </a>
+  </div>
+</div>
+
+<!-- Mobile Menu Toggle Button (visible only on mobile) -->
+<button class="mobile-menu-toggle" id="mobileMenuToggle" onclick="toggleMobileMenu()" style="
+  display: none;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  z-index: 998;
+  transition: all 0.3s ease;
+" onmouseover="this.style.transform='scale(1.1)';" 
+   onmouseout="this.style.transform='scale(1)';">
+  ☰
+</button>
+
+
+
+
+
+
+
+
+
+
+  <!-- Success message -->
+  <div class="card">
+    <div class="icon">✅</div>
+    <h1>Submission Successful!</h1>
+    <p>Your report has been submitted successfully.  
+       Thank you for helping us improve our city.</p>
+    <a href="index.html">Go Back Home</a>
+  </div>
+
+  <!-- Submitted problem details -->
+  <div class="problem-preview" id="problemPreview">
+    <h2>📌 Submitted Problem</h2>
+    <div id="problemDetails"></div>
+  </div>
+
+
+
+<script src="civictrack-app.js"></script>
+
+  <script>
+    // Load reports from localStorage
+    const reports = JSON.parse(localStorage.getItem("reports")) || [];
+
+    if (reports.length > 0) {
+      const latest = reports[reports.length - 1]; // last submitted
+      const container = document.getElementById("problemDetails");
+
+      container.innerHTML = `
+        <p><strong>Problem:</strong> ${latest.category}</p>
+        <p><strong>Address:</strong> ${latest.address}</p>
+        <p><strong>Description:</strong> ${latest.description}</p>
+        <p><strong>Anonymous:</strong> ${latest.anonymous ? "Yes" : "No"}</p>
+        <p><strong>Time:</strong> ${latest.timestamp}</p>
+        <div>
+          ${latest.photos
+            .map((p) => `<img src="${p}" alt="Submitted image" />`)
+            .join("")}
+        </div>
+      `;
+    } else {
+      document.getElementById("problemPreview").innerHTML =
+        "<p>No problem data found.</p>";
+    }
+  </script>
+
+
+
+  <script>
+// Navigation JavaScript Functions
+function toggleUserMenu() {
+  const dropdown = document.getElementById('userDropdown');
+  dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+}
+
+function toggleMobileMenu() {
+  const mobileNav = document.getElementById('mobileNav');
+  const overlay = document.getElementById('mobileMenuOverlay');
+  const isOpen = mobileNav.style.right === '0px';
+  
+  if (isOpen) {
+    mobileNav.style.right = '-300px';
+    overlay.style.display = 'none';
+  } else {
+    mobileNav.style.right = '0px';
+    overlay.style.display = 'block';
+  }
+}
+
+// Close user dropdown when clicking outside
+document.addEventListener('click', function(event) {
+  const userMenu = document.querySelector('.user-menu');
+  const dropdown = document.getElementById('userDropdown');
+  
+  if (userMenu && !userMenu.contains(event.target)) {
+    dropdown.style.display = 'none';
+  }
+});
+
+// Responsive navbar behavior
+function handleNavbarResponsive() {
+  const navbar = document.querySelector('.navbar');
+  const mobileToggle = document.getElementById('mobileMenuToggle');
+  const navLinks = document.querySelector('.nav-links');
+  
+  if (window.innerWidth <= 768) {
+    // Mobile view
+    if (navLinks) navLinks.style.display = 'none';
+    if (mobileToggle) mobileToggle.style.display = 'block';
+    if (navbar) {
+      navbar.style.padding = '10px 20px';
+      navbar.querySelector('.brand-text').style.fontSize = '1.5rem';
+    }
+  } else {
+    // Desktop view
+    if (navLinks) navLinks.style.display = 'flex';
+    if (mobileToggle) mobileToggle.style.display = 'none';
+    if (navbar) {
+      navbar.style.padding = '15px 30px';
+      navbar.querySelector('.brand-text').style.fontSize = '1.8rem';
+    }
+    
+    // Close mobile menu if open
+    const mobileNav = document.getElementById('mobileNav');
+    const overlay = document.getElementById('mobileMenuOverlay');
+    if (mobileNav) mobileNav.style.right = '-300px';
+    if (overlay) overlay.style.display = 'none';
+  }
+}
+
+// Initialize responsive behavior
+window.addEventListener('load', handleNavbarResponsive);
+window.addEventListener('resize', handleNavbarResponsive);
+
+// Add active page highlighting
+document.addEventListener('DOMContentLoaded', function() {
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav-links a');
+  
+  navLinks.forEach(link => {
+    const linkPage = link.getAttribute('href').split('#')[0];
+    if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
+      link.style.background = 'rgba(255,255,255,0.3)';
+      link.style.color = 'white';
+    }
+  });
+});
+</script>
+
+</body>
+
+</html>
